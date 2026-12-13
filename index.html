@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجرس</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:#111827;color:#f9fafb;font-family:system-ui,sans-serif;text-align:center;padding:16px}
+  button{width:200px;height:200px;border-radius:50%;border:0;background:#f59e0b;color:#111827;font:bold 26px system-ui,sans-serif;cursor:pointer}
+  button:disabled{opacity:.5}
+  p{min-height:1.5em;font-size:18px}
+</style>
+</head>
+<body>
+  <h1>رن الجرس</h1>
+  <button id="bell">🔔<br>اضغط هنا</button>
+  <p id="status" role="status"></p>
+<script>
+  // غيّر الاسم ده لو حد أزعجك، واشترك في الاسم الجديد في تطبيق ntfy
+  const TOPIC = "bell-r8m3vq72kx5t";
+  const btn = document.getElementById("bell");
+  const status = document.getElementById("status");
+  btn.addEventListener("click", async () => {
+    btn.disabled = true;
+    status.textContent = "جاري الإرسال...";
+    try {
+      const res = await fetch("https://ntfy.sh/" + TOPIC, { method: "POST", body: "حد بيرن الجرس 🔔" });
+      if (!res.ok) throw new Error(res.status);
+      status.textContent = "تم، الجرس رن ✅";
+      setTimeout(() => { btn.disabled = false; status.textContent = ""; }, 30000);
+    } catch (e) {
+      status.textContent = "ما اتبعتش، جرّب تاني";
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
